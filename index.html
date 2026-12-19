@@ -1284,8 +1284,7 @@
 
     
             // ⚠️ ប្តូរ Bot Token និង Chat ID របស់អ្នកនៅត្រង់នេះ
-        const TELEGRAM_BOT_TOKEN = "9006576037:AAG6ssbo0lFAtuMzOZSUTz5sACwJGK7F-ms";
-        const TELEGRAM_CHAT_ID = "1496666367";
+      const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyMq6oTkG7Moms1ln1B0bjNqtajU44-y2t7zgqPAh22famBU5hX0ozCGFZln_1o68PH0g/exec";
 
         async function confirmOrder(event) {
             event.preventDefault();
@@ -1325,17 +1324,15 @@ ${itemsListText}━━━━━━━━━━━━━━━━
 
             // ២. ផ្ញើទិន្នន័យទៅ Telegram Bot API
             try {
-                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        chat_id: TELEGRAM_CHAT_ID,
-                        text: telegramMessage,
-                        parse_mode: "HTML"
-                    })
-                });
-            } catch (error) {
-                console.error("Error sending to Telegram:", error);
+    await fetch(ORDER_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: telegramMessage })
+    });
+} catch (error) {
+    console.error("Error sending order:", error);
+}
             }
 
             // ៣. បង្ហាញវិក្កយបត្រលើអេក្រង់អតិថិជន
