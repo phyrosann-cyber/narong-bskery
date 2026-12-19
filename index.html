@@ -1330,11 +1330,10 @@ ${itemsListText}━━━━━━━━━━━━━━━━
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: telegramMessage })
     });
-} catch (error) {
-    console.error("Error sending order:", error);
-}
-            }
-
+   } catch (error) {
+      console.error("Error sending order:", error);
+   }
+        
             // ៣. បង្ហាញវិក្កយបត្រលើអេក្រង់អតិថិជន
             document.getElementById("receipt-details").innerHTML = `
                 <p><strong>លេខវិក្កយបត្រ:</strong> ${orderId}</p>
