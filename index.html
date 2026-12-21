@@ -1,1366 +1,2238 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Narong Bakery & Café</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --forest-green: #1B4332;
-            --dark-green: #081C15;
-            --gold: #D4AF37;
-            --cream: #F8F9FA;
-            --text-dark: #2D3748;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Kantumruy Pro', sans-serif;
-        }
-
-        body {
-            background-color: var(--cream);
-            color: var(--text-dark);
-        }
-
-        /* Header & Navbar */
-        header {
-            background-color: var(--forest-green);
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--gold);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            font-family: 'Playfair Display', serif;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--gold);
-        }
-
-        .cart-icon {
-            position: relative;
-            cursor: pointer;
-            font-size: 1.3rem;
-            color: var(--gold);
-        }
-
-        #cart-count {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background-color: #E63946;
-            color: white;
-            font-size: 0.75rem;
-            padding: 2px 6px;
-            border-radius: 50%;
-            font-weight: bold;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(8, 28, 21, 0.75), rgba(8, 28, 21, 0.75)), 
-                        url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
-            height: 65vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            padding: 20px;
-        }
-
-        .welcome-text {
-            font-size: 1.4rem;
-            color: var(--gold);
-            margin-bottom: 10px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.2rem;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-        }
-
-        .promo-badge {
-            display: inline-block;
-            background-color: var(--gold);
-            color: var(--dark-green);
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 700;
-            margin-bottom: 18px;
-            font-size: 1.05rem;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-
-        .btn-primary {
-            background-color: var(--gold);
-            color: var(--dark-green);
-            padding: 12px 30px;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 8px;
-            display: inline-block;
-            transition: transform 0.2s, background 0.3s;
-        }
-
-        .btn-primary:hover {
-            background-color: #f3ce5a;
-            transform: translateY(-2px);
-        }
-
-        /* Products Section & Category Tabs */
-        .menu-section {
-            padding: 50px 5%;
-            max-width: 1250px;
-            margin: auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.1rem;
-            color: var(--forest-green);
-            margin-bottom: 25px;
-        }
-
-        .category-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 35px;
-        }
-
-        .tab-btn {
-            padding: 9px 18px;
-            border: 2px solid var(--forest-green);
-            background: white;
-            color: var(--forest-green);
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.25s;
-        }
-
-        .tab-btn:hover,
-        .tab-btn.active {
-            background: var(--forest-green);
-            color: var(--gold);
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-        }
-
-        .product-info {
-            padding: 18px;
-            text-align: center;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .product-info h3 {
-            color: var(--forest-green);
-            margin-bottom: 8px;
-            font-size: 1.05rem;
-        }
-
-        .price-box {
-            margin: 8px 0 12px;
-        }
-
-        .old-price {
-            text-decoration: line-through;
-            color: #999;
-            margin-right: 8px;
-            font-size: 0.9rem;
-        }
-
-        .new-price {
-            color: #E63946;
-            font-weight: 700;
-            font-size: 1.15rem;
-        }
-
-        .btn-add {
-            background-color: var(--forest-green);
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            width: 100%;
-            transition: background 0.3s;
-        }
-
-        .btn-add:hover {
-            background-color: var(--dark-green);
-        }
-
-        /* Cart Sidebar */
-        .cart-sidebar {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 360px;
-            max-width: 90vw;
-            height: 100%;
-            background: white;
-            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
-            transition: right 0.3s ease;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cart-sidebar.active {
-            right: 0;
-        }
-
-        .cart-header {
-            background: var(--forest-green);
-            color: white;
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .close-cart {
-            font-size: 1.8rem;
-            cursor: pointer;
-        }
-
-        .cart-items {
-            flex-grow: 1;
-            padding: 18px;
-            overflow-y: auto;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #eee;
-            gap: 10px;
-        }
-
-        .cart-item-meta {
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 3px;
-        }
-
-        .btn-remove {
-            background: #E63946;
-            color: white;
-            border: none;
-            padding: 5px 9px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        .cart-footer {
-            padding: 18px 20px;
-            border-top: 2px solid #eee;
-        }
-
-        .total-row {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--forest-green);
-        }
-
-        .total-row-khr {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.95rem;
-            color: #555;
-            margin-bottom: 14px;
-        }
-
-        .btn-checkout {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--gold);
-            color: var(--dark-green);
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        /* Modal (Popup កណ្តាលអេក្រង់) */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 999;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            width: 100%;
-            max-width: 460px;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            animation: popupFade 0.22s ease-out;
-        }
-
-        @keyframes popupFade {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 12px;
-            right: 18px;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #666;
-        }
-
-        .close-modal:hover {
-            color: #E63946;
-        }
-
-        /* Product Customize Modal */
-        .customize-header {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .customize-header img {
-            width: 75px;
-            height: 75px;
-            border-radius: 10px;
-            object-fit: cover;
-        }
-
-        .customize-header h3 {
-            color: var(--forest-green);
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-
-        .option-group {
-            margin-bottom: 14px;
-        }
-
-        .option-group > label {
-            display: block;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--forest-green);
-            margin-bottom: 7px;
-        }
-
-        .radio-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .radio-pills label {
-            cursor: pointer;
-        }
-
-        .radio-pills input {
-            display: none;
-        }
-
-        .radio-pills span {
-            display: inline-block;
-            padding: 6px 14px;
-            border: 1.5px solid #ccc;
-            border-radius: 20px;
-            font-size: 0.88rem;
-            transition: all 0.2s;
-        }
-
-        .radio-pills input:checked + span {
-            background: var(--forest-green);
-            color: var(--gold);
-            border-color: var(--forest-green);
-            font-weight: 600;
-        }
-
-        .topping-list {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .topping-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #f5f7f6;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .topping-item strong {
-            margin-left: auto;
-            color: #E63946;
-        }
-
-        .option-group input[type="text"] {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 0.9rem;
-        }
-
-        .qty-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 15px 0;
-            font-weight: 700;
-        }
-
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .qty-controls button {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 1.5px solid var(--forest-green);
-            background: white;
-            color: var(--forest-green);
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .qty-controls button:hover {
-            background: var(--forest-green);
-            color: white;
-        }
-
-        /* Checkout Form & Receipt */
-        .modal-title {
-            color: var(--forest-green);
-            margin-bottom: 15px;
-            font-size: 1.25rem;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-
-        .payment-options {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .pay-option {
-            display: flex !important;
-            align-items: center;
-            gap: 10px;
-            background: #f4f6f5;
-            padding: 10px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 1px solid #ddd;
-        }
-
-        .pay-option input {
-            width: auto !important;
-        }
-
-        /* ABA KHQR & Countdown Timer */
-        .qr-box {
-            text-align: center;
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px dashed var(--forest-green);
-            margin: 15px 0;
-        }
-
-        .qr-timer-box {
-            background: #FFF3CD;
-            color: #856404;
-            border: 1px solid #FFEEBA;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin: 10px 0;
-            font-size: 0.95rem;
-            font-weight: 700;
-        }
-
-        .qr-timer-box.expired {
-            background: #F8D7DA;
-            color: #721C24;
-            border-color: #F5C6CB;
-        }
-
-        .qr-img-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .qr-box img {
-            margin: 10px 0;
-            border-radius: 8px;
-            border: 3px solid var(--gold);
-        }
-
-        .qr-overlay {
-            position: absolute;
-            top: 10px;
-            left: 0;
-            width: 100%;
-            height: calc(100% - 20px);
-            background: rgba(255, 255, 255, 0.94);
-            border-radius: 8px;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 10px;
-        }
-
-        .qr-overlay.active {
-            display: flex;
-        }
-
-        .btn-refresh-qr {
-            margin-top: 8px;
-            background: #1B4332;
-            color: #D4AF37;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .qr-amount {
-            color: #E63946;
-            font-size: 1rem;
-        }
-
-        .btn-confirm {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--forest-green);
-            color: var(--gold);
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-confirm:hover {
-            background-color: var(--dark-green);
-        }
-
-        .receipt-box {
-            text-align: center;
-        }
-
-        .success-icon {
-            font-size: 3rem;
-            color: #2D6A4F;
-            margin-bottom: 10px;
-        }
-
-        .receipt-details {
-            text-align: left;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-            font-size: 0.9rem;
-            border: 1px dashed #aaa;
-        }
-
-        .receipt-details hr {
-            margin: 8px 0;
-            border: none;
-            border-top: 1px dashed #ccc;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark-green);
-            color: white;
-            text-align: center;
-            padding: 40px 20px 20px;
-        }
-
-        .social-icons {
-            margin: 15px 0;
-        }
-
-        .social-icons a {
-            color: var(--gold);
-            font-size: 1.5rem;
-            margin: 0 10px;
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narong Bakery & Café | កាហ្វេ និងនំប៉័ងដុតថ្មីៗ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --forest-green: #163829;
+      --dark-green: #0B1F16;
+      --emerald: #22543D;
+      --gold: #D4AF37;
+      --gold-light: #F2D675;
+      --cream: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --danger: #DC2626;
+      --border-soft: rgba(22, 56, 41, 0.1);
+      --shadow-sm: 0 4px 14px rgba(11, 31, 22, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 31, 22, 0.12);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kantumruy Pro', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    /* ==================== HEADER & NAVIGATION ==================== */
+    header {
+      background: rgba(22, 56, 41, 0.96);
+      backdrop-filter: blur(10px);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+
+    .cart-trigger {
+      position: relative;
+      cursor: pointer;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      padding: 9px 15px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .cart-trigger:hover {
+      background: var(--gold);
+      color: var(--dark-green);
+    }
+
+    #cart-count {
+      background-color: var(--danger);
+      color: white;
+      font-size: 0.75rem;
+      min-width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    /* ==================== PAGE VIEWS (បែងចែកផ្ទាំងដាច់ដោយឡែក) ==================== */
+    main {
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.35s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 50px 5%;
+    }
+
+    /* ==================== HERO SECTION (HOME PAGE) ==================== */
+    .hero {
+      background: linear-gradient(125deg, rgba(11, 31, 22, 0.88), rgba(22, 56, 41, 0.72)),
+                  url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 7px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #C49B26);
+      color: var(--dark-green);
+      border: none;
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: white;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-light:hover {
+      background: white;
+      color: var(--dark-green);
+    }
+
+    /* Features Strip */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-top: -55px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 26px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      border: 1px solid var(--border-soft);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: rgba(22, 56, 41, 0.08);
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    .feature-card h3 {
+      color: var(--forest-green);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: #B48A1E;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      color: var(--forest-green);
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    /* ==================== MENU PAGE ==================== */
+    .page-banner {
+      background: linear-gradient(135deg, var(--dark-green), var(--forest-green));
+      color: white;
+      text-align: center;
+      padding: 46px 5%;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      margin-bottom: 8px;
+      color: var(--gold-light);
+    }
+
+    .page-banner p {
+      opacity: 0.88;
+      font-size: 0.98rem;
+    }
+
+    .menu-controls {
+      background: white;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--forest-green);
+    }
+
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--cream);
+      color: var(--forest-green);
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--forest-green);
+    }
+
+    .tab-btn.active {
+      background: var(--forest-green);
+      color: var(--gold-light);
+      border-color: var(--forest-green);
+      box-shadow: 0 4px 12px rgba(22, 56, 41, 0.25);
+    }
+
+    /* Grouped Category Block */
+    .category-group {
+      margin-bottom: 48px;
+    }
+
+    .category-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(22, 56, 41, 0.12);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .category-group-title h3 {
+      font-size: 1.35rem;
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-group-title span {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--forest-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* Product Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #ECEAE4;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--danger);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+    }
+
+    .cat-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 31, 22, 0.78);
+      backdrop-filter: blur(4px);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .product-info {
+      padding: 16px 18px 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title-km {
+      color: var(--forest-green);
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .product-title-en {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #E5E7EB;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #9CA3AF;
+      font-size: 0.82rem;
+      line-height: 1.1;
+    }
+
+    .new-price {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 1.18rem;
+    }
+
+    .btn-add {
+      background: var(--forest-green);
+      color: var(--gold-light);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.25s;
+    }
+
+    .btn-add:hover {
+      background: var(--dark-green);
+    }
+
+    /* ==================== ABOUT PAGE ==================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .about-img-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 4px solid white;
+    }
+
+    .about-img-card img {
+      width: 100%;
+      height: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text h2 {
+      color: var(--forest-green);
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--forest-green);
+    }
+
+    .stat-box span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== CONTACT PAGE ==================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .contact-card .feature-icon {
+      width: 62px;
+      height: 62px;
+      font-size: 1.6rem;
+    }
+
+    .contact-card h3 {
+      color: var(--forest-green);
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==================== CART SIDEBAR ==================== */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 190;
+      display: none;
+    }
+
+    .cart-backdrop.active {
+      display: block;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 390px;
+      max-width: 92vw;
+      height: 100%;
+      background: white;
+      box-shadow: -8px 0 25px rgba(0, 0, 0, 0.22);
+      transition: right 0.3s ease;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      background: var(--forest-green);
+      color: white;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-cart {
+      font-size: 1.8rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-cart i {
+      font-size: 3rem;
+      color: #D1D5DB;
+      margin-bottom: 12px;
+    }
+
+    .cart-item {
+      background: var(--cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 4px 0 10px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid #D1D5DB;
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+
+    .mini-qty button {
+      border: none;
+      background: transparent;
+      color: var(--forest-green);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: var(--danger);
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 4px;
+    }
+
+    .cart-footer {
+      padding: 18px 20px;
+      border-top: 1px solid #E5E7EB;
+      background: #FFFFFF;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--forest-green);
+      margin-bottom: 4px;
+    }
+
+    .total-row-khr {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--gold), #C49B26);
+      color: var(--dark-green);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 22, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 470px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      animation: popupFade 0.22s ease-out;
+    }
+
+    @keyframes popupFade {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #6B7280;
+    }
+
+    .close-modal:hover {
+      color: var(--danger);
+    }
+
+    .customize-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+
+    .customize-header img {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .option-group {
+      margin-bottom: 15px;
+    }
+
+    .option-group > label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--forest-green);
+      margin-bottom: 8px;
+    }
+
+    .radio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .radio-pills label {
+      cursor: pointer;
+    }
+
+    .radio-pills input {
+      display: none;
+    }
+
+    .radio-pills span {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      transition: all 0.2s;
+    }
+
+    .radio-pills input:checked + span {
+      background: var(--forest-green);
+      color: var(--gold-light);
+      border-color: var(--forest-green);
+      font-weight: 600;
+    }
+
+    .topping-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topping-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--cream);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .topping-item strong {
+      margin-left: auto;
+      color: var(--danger);
+    }
+
+    .option-group input[type="text"],
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .option-group input[type="text"]:focus,
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--forest-green);
+    }
+
+    .qty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0;
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-controls button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--forest-green);
+      background: white;
+      color: var(--forest-green);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-controls button:hover {
+      background: var(--forest-green);
+      color: white;
+    }
+
+    /* Checkout & QR */
+    .modal-title {
+      color: var(--forest-green);
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pay-option {
+      display: flex !important;
+      align-items: center;
+      gap: 10px;
+      background: var(--cream);
+      padding: 10px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1.5px solid #E5E7EB;
+    }
+
+    .pay-option input {
+      width: auto !important;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: var(--cream);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--forest-green);
+      margin: 14px 0;
+    }
+
+    .qr-timer-box {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .qr-timer-box.expired {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .qr-img-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .qr-box img {
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 3px solid var(--gold);
+    }
+
+    .qr-overlay {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 20px);
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .qr-overlay.active {
+      display: flex;
+    }
+
+    .btn-refresh-qr {
+      margin-top: 8px;
+      background: var(--forest-green);
+      color: var(--gold-light);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 13px;
+      background: var(--forest-green);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .btn-confirm:hover:not(:disabled) {
+      background: var(--dark-green);
+    }
+
+    .btn-confirm:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .receipt-box {
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 3.2rem;
+      color: #15803D;
+      margin-bottom: 10px;
+    }
+
+    .receipt-details {
+      text-align: left;
+      background: var(--cream);
+      padding: 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      border: 1px dashed #9CA3AF;
+    }
+
+    .receipt-details hr {
+      margin: 10px 0;
+      border: none;
+      border-top: 1px dashed #D1D5DB;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--dark-green);
+      color: var(--gold-light);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--gold);
+      z-index: 1200;
+      opacity: 0;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--dark-green);
+      color: white;
+      text-align: center;
+      padding: 36px 20px 24px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .social-icons {
+      margin: 14px 0;
+    }
+
+    .social-icons a {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin: 0 10px;
+      transition: opacity 0.2s;
+    }
+
+    .social-icons a:hover {
+      opacity: 0.75;
+    }
+
+    .copyright {
+      font-size: 0.84rem;
+      opacity: 0.7;
+      margin-top: 14px;
+    }
+
+    /* ==================== MOBILE BOTTOM BAR ==================== */
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      body {
+        padding-bottom: 66px;
+      }
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: var(--dark-green);
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        z-index: 160;
+        justify-content: space-around;
+        padding: 8px 4px;
+      }
+      .mobile-nav button {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        padding: 4px 10px;
+      }
+      .mobile-nav button i {
+        font-size: 1.1rem;
+      }
+      .mobile-nav button.active {
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .toast {
+        bottom: 80px;
+      }
+      .features-strip {
+        margin-top: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-mug-hot"></i>
-            <span>Narong Bakery & Café</span>
-        </div>
-        <nav>
-            <a href="#home">ទំព័រដើម</a>
-            <a href="#menu">ផលិតផល</a>
-            <a href="#contact">ទំនាក់ទំនង</a>
-        </nav>
-        <div class="cart-icon" onclick="toggleCart()">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span id="cart-count">0</span>
-        </div>
-    </header>
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="logo" onclick="switchPage('home')">
+      <i class="fa-solid fa-mug-hot"></i>
+      <span>Narong Bakery & Café</span>
+    </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+    <nav>
+      <button class="nav-btn active" data-page="home" onclick="switchPage('home')">ទំព័រដើម</button>
+      <button class="nav-btn" data-page="menu" onclick="switchPage('menu')">ផលិតផល</button>
+      <button class="nav-btn" data-page="about" onclick="switchPage('about')">អំពីយើង</button>
+      <button class="nav-btn" data-page="contact" onclick="switchPage('contact')">ទំនាក់ទំនង</button>
+    </nav>
+
+    <div class="cart-trigger" onclick="toggleCart()">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span>កន្ត្រក</span>
+      <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ផ្ទាំងទី ១៖ ទំព័រដើម (HOME) ==================== -->
+    <section id="page-home" class="page-view active">
+      <div class="hero">
         <div class="hero-content">
-            <p class="welcome-text">សូមស្វាគមន៍មកកាន់</p>
-            <h1>Narong Bakery & Café</h1>
-            <div class="promo-badge">Grand Opening Promotion - បញ្ចុះតម្លៃ 30%!</div>
-            <p class="subtitle">កាហ្វេឈ្ងុយឆ្ងាញ់ និងនំប៉័ងដុតថ្មីៗ 100% រៀងរាល់ថ្ងៃ</p>
-            <a href="#menu" class="btn-primary">មើលផលិតផល & កម្មង់</a>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="menu" class="menu-section">
-        <h2 class="section-title">ផលិតផលរបស់យើង</h2>
-        
-        <div class="category-tabs">
-            <button class="tab-btn active" onclick="filterCategory('all', this)">ទាំងអស់ (55)</button>
-            <button class="tab-btn" onclick="filterCategory('coffee', this)"><i class="fa-solid fa-mug-hot"></i> កាហ្វេ</button>
-            <button class="tab-btn" onclick="filterCategory('tea', this)"><i class="fa-solid fa-glass-water"></i> តែ & ភេសជ្ជៈ</button>
-            <button class="tab-btn" onclick="filterCategory('bread', this)"><i class="fa-solid fa-bread-slice"></i> នំប៉័ង</button>
-            <button class="tab-btn" onclick="filterCategory('cake', this)"><i class="fa-solid fa-cake-candles"></i> នំខេក & បង្អែម</button>
-        </div>
-
-        <div class="product-grid" id="product-list"></div>
-    </section>
-
-    <!-- ផ្ទាំងរើស Topping & តាមចិត្ត -->
-    <div id="product-modal" class="modal">
-        <div class="modal-content customize-modal">
-            <span class="close-modal" onclick="closeProductModal()">&times;</span>
-            <div class="customize-header">
-                <img id="cust-prod-img" src="" alt="">
-                <div>
-                    <h3 id="cust-prod-name"></h3>
-                    <p class="cust-price-line">
-                        <span id="cust-old-price" class="old-price"></span>
-                        <span id="cust-base-price" class="new-price"></span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- ជម្រើសសម្រាប់ភេសជ្ជៈ -->
-            <div id="drink-options">
-                <div class="option-group">
-                    <label>កម្រិតស្ករ (Sweetness)</label>
-                    <div class="radio-pills">
-                        <label><input type="radio" name="sugar" value="ស្ករ 0%"><span>0%</span></label>
-                        <label><input type="radio" name="sugar" value="ស្ករ 50%"><span>50%</span></label>
-                        <label><input type="radio" name="sugar" value="ស្ករ 70%" checked><span>70%</span></label>
-                        <label><input type="radio" name="sugar" value="ស្ករ 100%"><span>100%</span></label>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <label>ទឹកកក (Ice)</label>
-                    <div class="radio-pills">
-                        <label><input type="radio" name="ice" value="អត់ទឹកកក"><span>អត់ទឹកកក</span></label>
-                        <label><input type="radio" name="ice" value="ទឹកកកតិច"><span>ទឹកកកតិច</span></label>
-                        <label><input type="radio" name="ice" value="ទឹកកកធម្មតា" checked><span>ធម្មតា</span></label>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <label>បន្ថែម Topping (ជ្រើសបានច្រើន)</label>
-                    <div class="topping-list">
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="Extra Shot កាហ្វេ" data-price="0.50" onchange="updateCustomizeTotal()">
-                            <span>Extra Shot កាហ្វេ</span> <strong>+$0.50</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="គុជខ្មៅ (Boba)" data-price="0.50" onchange="updateCustomizeTotal()">
-                            <span>គុជខ្មៅ (Boba)</span> <strong>+$0.50</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="ក្រែមឈីស (Cream Cheese)" data-price="0.70" onchange="updateCustomizeTotal()">
-                            <span>ក្រែមឈីស (Cream Cheese)</span> <strong>+$0.70</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="វីពក្រែម (Whipped Cream)" data-price="0.50" onchange="updateCustomizeTotal()">
-                            <span>វីពក្រែម (Whipped Cream)</span> <strong>+$0.50</strong>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ជម្រើសសម្រាប់នំប៉័ង & ខេក -->
-            <div id="bakery-options" style="display: none;">
-                <div class="option-group">
-                    <label>ការរៀបចំ (Preparation)</label>
-                    <div class="radio-pills">
-                        <label><input type="radio" name="prep" value="កម្តៅឱ្យក្តៅ" checked><span>កម្តៅឱ្យក្តៅ</span></label>
-                        <label><input type="radio" name="prep" value="ធម្មតា"><span>ធម្មតា</span></label>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <label>បន្ថែម Topping / ទឹកជ្រលក់</label>
-                    <div class="topping-list">
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="បន្ថែមប៊ឺរ (Butter)" data-price="0.30" onchange="updateCustomizeTotal()">
-                            <span>បន្ថែមប៊ឺរ (Butter)</span> <strong>+$0.30</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="ទឹកដោះគោខាប់ (Condensed Milk)" data-price="0.30" onchange="updateCustomizeTotal()">
-                            <span>ទឹកដោះគោខាប់</span> <strong>+$0.30</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="ទឹកសូកូឡា (Chocolate Sauce)" data-price="0.40" onchange="updateCustomizeTotal()">
-                            <span>ទឹកសូកូឡា</span> <strong>+$0.40</strong>
-                        </label>
-                        <label class="topping-item">
-                            <input type="checkbox" name="topping" value="ដំណាប់ផ្លែឈើ (Fruit Jam)" data-price="0.40" onchange="updateCustomizeTotal()">
-                            <span>ដំណាប់ផ្លែឈើ</span> <strong>+$0.40</strong>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="option-group">
-                <label>ចំណាំបន្ថែម (Note)</label>
-                <input type="text" id="cust-note" placeholder="ឧទាហរណ៍៖ មិនដាក់ទឹកក្រូច, យកស្ករដោយឡែក...">
-            </div>
-
-            <div class="qty-row">
-                <span>ចំនួន:</span>
-                <div class="qty-controls">
-                    <button type="button" onclick="changeQty(-1)">-</button>
-                    <span id="cust-qty">1</span>
-                    <button type="button" onclick="changeQty(1)">+</button>
-                </div>
-            </div>
-
-            <button class="btn-confirm" onclick="confirmAddToCart()">
-                <i class="fa-solid fa-cart-plus"></i> ដាក់ចូលកន្ត្រក - <span id="cust-final-price">$0.00</span>
+          <div class="promo-pill">
+            <i class="fa-solid fa-sparkles"></i>
+            Grand Opening Promotion — បញ្ចុះតម្លៃ 30% គ្រប់មុខ!
+          </div>
+          <h1>Narong Bakery & Café</h1>
+          <p>កាហ្វេអារ៉ាប៊ីកាឈ្ងុយឆ្ងាញ់ និងនំប៉័ងដុតថ្មីៗ 100% ជារៀងរាល់ព្រឹក សម្រាប់រសជាតិដ៏ពិសេសនៃថ្ងៃថ្មីរបស់អ្នក។</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchPage('menu')">
+              <i class="fa-solid fa-utensils"></i> មើលម៉ឺនុយ & កម្មង់ឥឡូវ
             </button>
+            <button class="btn-outline-light" onclick="switchPage('about')">
+              ស្វែងយល់អំពីហាង
+            </button>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <!-- Cart Sidebar -->
-    <div id="cart-sidebar" class="cart-sidebar">
-        <div class="cart-header">
-            <h3>កន្ត្រកទំនិញរបស់អ្នក</h3>
-            <span class="close-cart" onclick="toggleCart()">&times;</span>
+      <div class="container">
+        <div class="features-strip">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-fire-burner"></i></div>
+            <h3>ដុតថ្មីៗរាល់ថ្ងៃ</h3>
+            <p>នំប៉័ង និងខេកដុតថ្មីៗពីឡរាល់ព្រឹក គ្មានសារធាតុរក្សាទុក។</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h3>គ្រាប់កាហ្វេគុណភាពខ្ពស់</h3>
+            <p>ជ្រើសរើសគ្រាប់កាហ្វេលីងថ្មីៗ ឈ្ងុយឆ្ងាញ់ត្រូវមាត់គ្រប់វ័យ។</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-motorcycle"></i></div>
+            <h3>ដឹកជញ្ជូនរហ័សទាន់ចិត្ត</h3>
+            <p>កម្មង់តាមវេបសាយ និងបង់ប្រាក់តាម ABA KHQR យ៉ាងងាយស្រួល។</p>
+          </div>
         </div>
-        <div id="cart-items" class="cart-items"></div>
-        <div class="cart-footer">
-            <div class="total-row">
-                <span>សរុប (បញ្ចុះ 30%):</span>
-                <span id="cart-total">$0.00</span>
+
+        <!-- ផលិតផលលក់ដាច់ប្រចាំហាង -->
+        <div style="margin-top: 65px;">
+          <div class="section-header">
+            <span class="section-kicker">Best Sellers</span>
+            <h2 class="section-title">ផលិតផលពេញនិយមប្រចាំហាង</h2>
+            <p class="section-subtitle">ជ្រើសរើសមុខម្ហូប និងភេសជ្ជៈលក់ដាច់បំផុត ជាមួយការបញ្ចុះតម្លៃពិសេស 30%</p>
+          </div>
+
+          <div class="product-grid" id="featured-list"></div>
+
+          <div style="text-align: center; margin-top: 36px;">
+            <button class="btn-primary" onclick="switchPage('menu')">
+              មើលផលិតផលទាំង 55 មុខ <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ផ្ទាំងទី ២៖ ផលិតផល (MENU) ==================== -->
+    <section id="page-menu" class="page-view">
+      <div class="page-banner">
+        <h1>ម៉ឺនុយផលិតផលទាំងអស់</h1>
+        <p>បញ្ចុះតម្លៃពិសេស 30% គ្រប់មុខ — ចុចលើផលិតផលណាមួយដើម្បីរើសកម្រិតស្ករ ទឹកកក និង Topping</p>
+      </div>
+
+      <div class="container">
+        <div class="menu-controls">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="menu-search" placeholder="ស្វែងរកកាហ្វេ តែ នំប៉័ង ឬនំខេក..." oninput="handleSearch()">
+          </div>
+
+          <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">
+              <i class="fa-solid fa-border-all"></i> ទាំងអស់ (55)
+            </button>
+            <button class="tab-btn" onclick="filterCategory('coffee', this)">
+              <i class="fa-solid fa-mug-hot"></i> កាហ្វេ (16)
+            </button>
+            <button class="tab-btn" onclick="filterCategory('tea', this)">
+              <i class="fa-solid fa-glass-water"></i> តែ & ភេសជ្ជៈ (12)
+            </button>
+            <button class="tab-btn" onclick="filterCategory('bread', this)">
+              <i class="fa-solid fa-bread-slice"></i> នំប៉័ង (15)
+            </button>
+            <button class="tab-btn" onclick="filterCategory('cake', this)">
+              <i class="fa-solid fa-cake-candles"></i> នំខេក & បង្អែម (12)
+            </button>
+          </div>
+        </div>
+
+        <div id="product-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ផ្ទាំងទី ៣៖ អំពីយើង (ABOUT) ==================== -->
+    <section id="page-about" class="page-view">
+      <div class="page-banner">
+        <h1>អំពី Narong Bakery & Café</h1>
+        <p>រឿងរ៉ាវនៃភាពផ្ចិតផ្ចង់ក្នុងការឆុងកាហ្វេ និងដុតនំប៉័ងប្រចាំថ្ងៃ</p>
+      </div>
+
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-card">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" alt="Narong Bakery & Café Interior">
+          </div>
+          <div class="about-text">
+            <span class="section-kicker">Our Story</span>
+            <h2>គុណភាព និងរសជាតិដើម គឺជាអាទិភាពរបស់យើង</h2>
+            <p>នៅ <strong>Narong Bakery & Café</strong> រាល់កែវកាហ្វេ និងរាល់ដុំនំប៉័ង ត្រូវបានរៀបចំដោយក្ដីស្រឡាញ់ និងភាពម៉ត់ចត់បំផុត។ យើងប្រើប្រាស់គ្រឿងផ្សំធម្មជាតិ ប៊ឺរសុទ្ធ និងគ្រាប់កាហ្វេលីងថ្មីៗ ដើម្បីផ្ដល់នូវរសជាតិឈ្ងុយឆ្ងាញ់មិនអាចបំភ្លេចបាន។</p>
+            <p>មិនថាអ្នកត្រូវការកាហ្វេពេលព្រឹក នំខ្វាសង់ក្តៅៗ ឬនំខេកសម្រាប់ពេលរសៀល ពួកយើងត្រៀមខ្លួនជាស្រេចដើម្បីបម្រើអ្នកទាំងនៅហាងផ្ទាល់ និងសេវាដឹកជញ្ជូនដល់ទីកន្លែង។</p>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <strong>55+</strong>
+                <span>មុខផលិតផល</span>
+              </div>
+              <div class="stat-box">
+                <strong>100%</strong>
+                <span>ដុតថ្មីរាល់ថ្ងៃ</span>
+              </div>
+              <div class="stat-box">
+                <strong>30%</strong>
+                <span>បញ្ចុះតម្លៃពិសេស</span>
+              </div>
             </div>
-            <div class="total-row-khr">
-                <span>គិតជាប្រាក់រៀល:</span>
-                <span id="cart-total-khr">0 ៛</span>
-            </div>
-            <button class="btn-checkout" onclick="openCheckoutModal()">បន្តទៅកន្លែងគិតលុយ (Checkout)</button>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== ផ្ទាំងទី ៤៖ ទំនាក់ទំនង (CONTACT) ==================== -->
+    <section id="page-contact" class="page-view">
+      <div class="page-banner">
+        <h1>ទំនាក់ទំនងមកកាន់ពួកយើង</h1>
+        <p>បើកបម្រើជូនជារៀងរាល់ថ្ងៃ ចាប់ពីម៉ោង 6:30 ព្រឹក ដល់ 9:00 យប់</p>
+      </div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>ទីតាំងហាង</h3>
+            <p>រាជធានីភ្នំពេញ, ព្រះរាជាណាចក្រកម្ពុជា<br>មានកន្លែងអង្គុយធំទូលាយ និង Wi-Fi ល្បឿនលឿន</p>
+          </div>
+          <div class="contact-card">
+            <div class="feature-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <h3>លេខទូរស័ព្ទទំនាក់ទំនង</h3>
+            <p>Cellcard: <strong>012 345 678</strong><br>Smart: <strong>098 765 432</strong></p>
+          </div>
+          <div class="contact-card">
+            <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+            <h3>ម៉ោងបើកដំណើរការ</h3>
+            <p>ចន្ទ - អាទិត្យ<br><strong>06:30 ព្រឹក — 09:00 យប់</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ផ្ទាំងរើស Topping & តាមចិត្ត ==================== -->
+  <div id="product-modal" class="modal" onclick="if(event.target === this) closeProductModal()">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeProductModal()">&times;</span>
+      <div class="customize-header">
+        <img id="cust-prod-img" src="" alt="">
+        <div>
+          <h3 id="cust-prod-name" style="color: var(--forest-green); font-size: 1.08rem;"></h3>
+          <p id="cust-prod-en" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;"></p>
+          <div>
+            <span id="cust-old-price" class="old-price" style="margin-right: 8px;"></span>
+            <span id="cust-base-price" class="new-price"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ជម្រើសសម្រាប់ភេសជ្ជៈ -->
+      <div id="drink-options">
+        <div class="option-group">
+          <label>កម្រិតស្ករ (Sweetness)</label>
+          <div class="radio-pills">
+            <label><input type="radio" name="sugar" value="ស្ករ 0%"><span>0%</span></label>
+            <label><input type="radio" name="sugar" value="ស្ករ 50%"><span>50%</span></label>
+            <label><input type="radio" name="sugar" value="ស្ករ 70%" checked><span>70%</span></label>
+            <label><input type="radio" name="sugar" value="ស្ករ 100%"><span>100%</span></label>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>ទឹកកក (Ice)</label>
+          <div class="radio-pills">
+            <label><input type="radio" name="ice" value="អត់ទឹកកក"><span>អត់ទឹកកក</span></label>
+            <label><input type="radio" name="ice" value="ទឹកកកតិច"><span>ទឹកកកតិច</span></label>
+            <label><input type="radio" name="ice" value="ទឹកកកធម្មតា" checked><span>ធម្មតា</span></label>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>បន្ថែម Topping (ជ្រើសបានច្រើន)</label>
+          <div class="topping-list">
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="Extra Shot កាហ្វេ" data-price="0.50" onchange="updateCustomizeTotal()">
+              <span>Extra Shot កាហ្វេ</span> <strong>+$0.50</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="គុជខ្មៅ (Boba)" data-price="0.50" onchange="updateCustomizeTotal()">
+              <span>គុជខ្មៅ (Boba)</span> <strong>+$0.50</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="ក្រែមឈីស (Cream Cheese)" data-price="0.70" onchange="updateCustomizeTotal()">
+              <span>ក្រែមឈីស (Cream Cheese)</span> <strong>+$0.70</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="វីពក្រែម (Whipped Cream)" data-price="0.50" onchange="updateCustomizeTotal()">
+              <span>វីពក្រែម (Whipped Cream)</span> <strong>+$0.50</strong>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ជម្រើសសម្រាប់នំប៉័ង & ខេក -->
+      <div id="bakery-options" style="display: none;">
+        <div class="option-group">
+          <label>ការរៀបចំ (Preparation)</label>
+          <div class="radio-pills">
+            <label><input type="radio" name="prep" value="កម្តៅឱ្យក្តៅ" checked><span>កម្តៅឱ្យក្តៅ</span></label>
+            <label><input type="radio" name="prep" value="ធម្មតា"><span>ធម្មតា</span></label>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>បន្ថែម Topping / ទឹកជ្រលក់</label>
+          <div class="topping-list">
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="បន្ថែមប៊ឺរ (Butter)" data-price="0.30" onchange="updateCustomizeTotal()">
+              <span>បន្ថែមប៊ឺរ (Butter)</span> <strong>+$0.30</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="ទឹកដោះគោខាប់" data-price="0.30" onchange="updateCustomizeTotal()">
+              <span>ទឹកដោះគោខាប់ (Condensed Milk)</span> <strong>+$0.30</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="ទឹកសូកូឡា" data-price="0.40" onchange="updateCustomizeTotal()">
+              <span>ទឹកសូកូឡា (Chocolate Sauce)</span> <strong>+$0.40</strong>
+            </label>
+            <label class="topping-item">
+              <input type="checkbox" name="topping" value="ដំណាប់ផ្លែឈើ" data-price="0.40" onchange="updateCustomizeTotal()">
+              <span>ដំណាប់ផ្លែឈើ (Fruit Jam)</span> <strong>+$0.40</strong>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>ចំណាំបន្ថែម (Note)</label>
+        <input type="text" id="cust-note" placeholder="ឧទាហរណ៍៖ យកស្ករដោយឡែក, កាត់ជា ២ ចំណែក...">
+      </div>
+
+      <div class="qty-row">
+        <span>ចំនួន:</span>
+        <div class="qty-controls">
+          <button type="button" onclick="changeQty(-1)">-</button>
+          <span id="cust-qty">1</span>
+          <button type="button" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <button class="btn-confirm" onclick="confirmAddToCart()">
+        <i class="fa-solid fa-cart-plus"></i> ដាក់ចូលកន្ត្រក — <span id="cust-final-price">$0.00</span>
+      </button>
     </div>
+  </div>
 
-    <!-- ផ្ទាំងគិតលុយ (Checkout Modal) -->
-    <div id="checkout-modal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
-            <h2 class="modal-title"><i class="fa-solid fa-cash-register"></i> ផ្ទាំងគិតលុយ & ដឹកជញ្ជូន</h2>
-            
-            <form id="checkout-form" onsubmit="confirmOrder(event)">
-                <div class="form-group">
-                    <label>ឈ្មោះអតិថិជន *</label>
-                    <input type="text" id="cust-name" required placeholder="បញ្ចូលឈ្មោះរបស់អ្នក">
-                </div>
-                <div class="form-group">
-                    <label>លេខទូរស័ព្ទ *</label>
-                    <input type="tel" id="cust-phone" required placeholder="ឧទាហរណ៍៖ 012 345 678">
-                </div>
-                <div class="form-group">
-                    <label>ទីតាំងដឹកជញ្ជូន *</label>
-                    <textarea id="cust-address" rows="2" required placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់, ខណ្ឌ..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>វិធីសាស្ត្រទូទាត់ប្រាក់ *</label>
-                    <div class="payment-options">
-                        <label class="pay-option">
-                            <input type="radio" name="payment" value="KHQR" checked onchange="toggleQR(true)">
-                            <span><i class="fa-solid fa-qrcode"></i> ស្កេន KHQR / ABA</span>
-                        </label>
-                        <label class="pay-option">
-                            <input type="radio" name="payment" value="COD" onchange="toggleQR(false)">
-                            <span><i class="fa-solid fa-money-bill-wave"></i> បង់លុយពេលទទួលទំនិញ</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div id="qr-box" class="qr-box">
-                    <p><strong>ស្កេន ABA KHQR ដើម្បីបង់ប្រាក់</strong></p>
-                    <p style="font-size: 0.85rem; color: #555;">Narong Bakery & Café</p>
-
-                    <div id="qr-timer-box" class="qr-timer-box">
-                        <i class="fa-solid fa-clock"></i> សូមស្កេនក្នុងរយៈពេល៖ <span id="qr-timer">03:00</span>
-                    </div>
-
-                    <div class="qr-img-wrapper">
-                        <!-- ប្តូរ src ទៅជារូបភាព ABA KHQR ផ្ទាល់ខ្លួនរបស់អ្នកបាន -->
-                        <img id="aba-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=NarongBakeryPayment" alt="ABA KHQR Code">
-                        <div id="qr-expired-overlay" class="qr-overlay">
-                            <span style="color:#E63946; font-weight:700;">QR ផុតកំណត់ហើយ!</span>
-                            <button type="button" class="btn-refresh-qr" onclick="startQRTimer()">
-                                <i class="fa-solid fa-rotate-right"></i> បង្កើត QR ថ្មី
-                            </button>
-                        </div>
-                    </div>
-
-                    <p class="qr-amount">ចំនួនត្រូវបង់: <strong id="modal-total">$0.00</strong> (<span id="modal-total-khr">0 ៛</span>)</p>
-                </div>
-
-                <button type="submit" class="btn-confirm">បញ្ជាក់ការបញ្ជាទិញ & គិតលុយ</button>
-            </form>
-        </div>
+  <!-- ==================== កន្ត្រកទំនិញ (CART SIDEBAR) ==================== -->
+  <div id="cart-backdrop" class="cart-backdrop" onclick="toggleCart()"></div>
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> កន្ត្រកទំនិញរបស់អ្នក</h3>
+      <span class="close-cart" onclick="toggleCart()">&times;</span>
     </div>
-
-    <!-- ផ្ទាំងវិក្កយបត្រ (Receipt Modal) -->
-    <div id="receipt-modal" class="modal">
-        <div class="modal-content receipt-box">
-            <div class="receipt-header">
-                <i class="fa-solid fa-circle-check success-icon"></i>
-                <h2>បញ្ជាទិញជោគជ័យ!</h2>
-                <p>Narong Bakery & Café</p>
-            </div>
-            <div id="receipt-details" class="receipt-details"></div>
-            <button class="btn-confirm" onclick="closeReceiptModal()">បិទ & ត្រឡប់ទៅទំព័រដើម</button>
-        </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>សរុប (បញ្ចុះ 30%):</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <div class="total-row-khr">
+        <span>គិតជាប្រាក់រៀល:</span>
+        <span id="cart-total-khr">0 ៛</span>
+      </div>
+      <button class="btn-checkout" onclick="openCheckoutModal()">
+        បន្តទៅកន្លែងគិតលុយ (Checkout) <i class="fa-solid fa-arrow-right"></i>
+      </button>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-content">
-            <h3>Narong Bakery & Café</h3>
-            <p><i class="fa-solid fa-location-dot"></i> រាជធានីភ្នំពេញ, កម្ពុជា</p>
-            <p><i class="fa-solid fa-phone"></i> 012 345 678 / 098 765 432</p>
-            <div class="social-icons">
-                <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-telegram"></i></a>
-            </div>
+  <!-- ==================== ផ្ទាំងគិតលុយ (CHECKOUT MODAL) ==================== -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+      <h2 class="modal-title"><i class="fa-solid fa-cash-register"></i> ផ្ទាំងគិតលុយ & ដឹកជញ្ជូន</h2>
+
+      <form id="checkout-form" onsubmit="confirmOrder(event)">
+        <div class="form-group">
+          <label>ឈ្មោះអតិថិជន *</label>
+          <input type="text" id="cust-name" required placeholder="បញ្ចូលឈ្មោះរបស់អ្នក">
         </div>
-        <p class="copyright">&copy; 2026 Narong Bakery & Café. All rights reserved.</p>
-    </footer>
+        <div class="form-group">
+          <label>លេខទូរស័ព្ទ *</label>
+          <input type="tel" id="cust-phone" required placeholder="ឧទាហរណ៍៖ 012 345 678">
+        </div>
+        <div class="form-group">
+          <label>ទីតាំងដឹកជញ្ជូន *</label>
+          <textarea id="cust-address" rows="2" required placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់, ខណ្ឌ..."></textarea>
+        </div>
 
-    <script>
-        const products = [
-            // --- ១. ប្រភេទកាហ្វេ (Coffee) ---
-            { id: 1, category: "coffee", name: "Iced Latte (កាហ្វេឡាតេទឹកកក)", price: 3.00, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" },
-            { id: 2, category: "coffee", name: "Hot Latte (កាហ្វេឡាតេក្តៅ)", price: 2.80, image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" },
-            { id: 3, category: "coffee", name: "Hot Cappuccino (កាពូឈីណូក្តៅ)", price: 2.80, image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" },
-            { id: 4, category: "coffee", name: "Iced Cappuccino (កាពូឈីណូទឹកកក)", price: 3.00, image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
-            { id: 5, category: "coffee", name: "Iced Americano (អាមេរិកាណូទឹកកក)", price: 2.50, image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" },
-            { id: 6, category: "coffee", name: "Hot Americano (អាមេរិកាណូក្តៅ)", price: 2.20, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" },
-            { id: 7, category: "coffee", name: "Iced Mocha (ម៉ូកាទឹកកក)", price: 3.20, image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80" },
-            { id: 8, category: "coffee", name: "Hot Mocha (ម៉ូកាក្តៅ)", price: 3.00, image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
-            { id: 9, category: "coffee", name: "Caramel Macchiato (ការ៉ាម៉ែល ម៉ាគីយ៉ាតូ)", price: 3.50, image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" },
-            { id: 10, category: "coffee", name: "Vanilla Latte (វ៉ានីឡា ឡាតេ)", price: 3.20, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" },
-            { id: 11, category: "coffee", name: "Hazelnut Latte (ហេស៊ែលណាត់ ឡាតេ)", price: 3.30, image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" },
-            { id: 12, category: "coffee", name: "Espresso Single (អេសស្ព្រេសសូ)", price: 2.00, image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
-            { id: 13, category: "coffee", name: "Double Espresso (ដាប់ប៊ល អេសស្ព្រេសសូ)", price: 2.50, image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
-            { id: 14, category: "coffee", name: "Flat White (ហ្វ្លែតវ៉ាយ)", price: 2.90, image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80" },
-            { id: 15, category: "coffee", name: "Khmer Iced Coffee (កាហ្វេទឹកដោះគោទឹកកក)", price: 2.20, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" },
-            { id: 16, category: "coffee", name: "Cold Brew Coffee (កាហ្វេត្រាំត្រជាក់)", price: 3.20, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+        <div class="form-group">
+          <label>វិធីសាស្ត្រទូទាត់ប្រាក់ *</label>
+          <div class="payment-options">
+            <label class="pay-option">
+              <input type="radio" name="payment" value="KHQR" checked onchange="toggleQR(true)">
+              <span><i class="fa-solid fa-qrcode"></i> ស្កេន KHQR / ABA</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payment" value="COD" onchange="toggleQR(false)">
+              <span><i class="fa-solid fa-money-bill-wave"></i> បង់លុយពេលទទួលទំនិញ (COD)</span>
+            </label>
+          </div>
+        </div>
 
-            // --- ២. ប្រភេទតែ & ភេសជ្ជៈផ្សេងៗ (Tea & Non-Coffee) ---
-            { id: 17, category: "tea", name: "Matcha Green Tea Latte (តែបៃតងម៉ាត់ឆា)", price: 3.20, image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
-            { id: 18, category: "tea", name: "Hot Matcha Latte (តែបៃតងក្តៅ)", price: 3.00, image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80" },
-            { id: 19, category: "tea", name: "Iced Chocolate (សូកូឡាទឹកកក)", price: 2.90, image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
-            { id: 20, category: "tea", name: "Hot Chocolate (សូកូឡាក្តៅ)", price: 2.80, image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
-            { id: 21, category: "tea", name: "Thai Milk Tea (តែក្រហមទឹកដោះគោ)", price: 2.50, image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80" },
-            { id: 22, category: "tea", name: "Lemon Iced Tea (តែក្រូចឆ្មាទឹកកក)", price: 2.20, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
-            { id: 23, category: "tea", name: "Peach Iced Tea (តែផ្លែប៉េស)", price: 2.60, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
-            { id: 24, category: "tea", name: "Passion Cream Cheese (ផាសិនក្រែមឈីស)", price: 3.30, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
-            { id: 25, category: "tea", name: "Strawberry Smoothie (ស្ដ្របឺរីក្រឡុក)", price: 3.50, image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80" },
-            { id: 26, category: "tea", name: "Mango Smoothie (ស្វាយក្រឡុក)", price: 3.20, image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" },
-            { id: 27, category: "tea", name: "Blueberry Soda (ប្លូបឺរីសូដា)", price: 2.80, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
-            { id: 28, category: "tea", name: "Fresh Orange Juice (ទឹកក្រូចស្រស់)", price: 2.80, image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80" },
+        <div id="qr-box" class="qr-box">
+          <p><strong>ស្កេន ABA KHQR ដើម្បីបង់ប្រាក់</strong></p>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">Narong Bakery & Café</p>
 
-            // --- ៣. នំប៉័ងដុតថ្មីៗ (Bakery & Bread) ---
-            { id: 29, category: "bread", name: "Butter Croissant (នំខ្វាសង់ប៊ឺរ)", price: 2.50, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
-            { id: 30, category: "bread", name: "Chocolate Croissant (នំខ្វាសង់សូកូឡា)", price: 2.80, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
-            { id: 31, category: "bread", name: "Almond Croissant (នំខ្វាសង់អាល់ម៉ុន)", price: 3.20, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
-            { id: 32, category: "bread", name: "French Baguette (នំប៉័ងបាហ្គេតបារាំង)", price: 2.00, image: "https://images.unsplash.com/photo-1597079910443-60c43fc4f729?auto=format&fit=crop&w=600&q=80" },
-            { id: 33, category: "bread", name: "Garlic Bread (នំប៉័ងខ្ទឹមស)", price: 2.20, image: "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=600&q=80" },
-            { id: 34, category: "bread", name: "Sourdough Bread (នំប៉័ងសៅដូ)", price: 4.50, image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=600&q=80" },
-            { id: 35, category: "bread", name: "Whole Wheat Loaf (នំប៉័ងស្រូវសាលី)", price: 3.80, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
-            { id: 36, category: "bread", name: "Soft Milk Bread (នំប៉័ងទឹកដោះគោទន់)", price: 3.00, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
-            { id: 37, category: "bread", name: "Cinnamon Roll (នំរមូរក្លិនឈុន)", price: 2.60, image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
-            { id: 38, category: "bread", name: "Cheese Danish (នំដេនីសឈីស)", price: 2.70, image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
-            { id: 39, category: "bread", name: "Ham & Cheese Sandwich (សាំងវិចសាច់ហែមឈីស)", price: 3.50, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" },
-            { id: 40, category: "bread", name: "Tuna Sandwich (សាំងវិចត្រីធូណា)", price: 3.50, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" },
-            { id: 41, category: "bread", name: "Sausage Roll (នំប៉័ងសាច់ក្រក)", price: 2.30, image: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80" },
-            { id: 42, category: "bread", name: "Pork Floss Bun (នំប៉័ងសាច់ផាត់)", price: 2.20, image: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80" },
-            { id: 43, category: "bread", name: "Raisin Bread (នំប៉័ងទំពាំងបាយជូរ)", price: 2.80, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+          <div id="qr-timer-box" class="qr-timer-box">
+            <i class="fa-solid fa-clock"></i> សូមស្កេនក្នុងរយៈពេល៖ <span id="qr-timer">03:00</span>
+          </div>
 
-            // --- ៤. នំខេក & បង្អែម (Cakes & Pastries) ---
-            { id: 44, category: "cake", name: "Blueberry Cheesecake (ខេកឈីសប្លូបឺរី)", price: 3.80, image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80" },
-            { id: 45, category: "cake", name: "Strawberry Shortcake (ខេកស្ត្របឺរី)", price: 3.60, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" },
-            { id: 46, category: "cake", name: "Chocolate Fudge Cake (ខេកសូកូឡា)", price: 3.50, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
-            { id: 47, category: "cake", name: "Tiramisu Cake (ខេកធីរ៉ាមីស៊ូ)", price: 4.00, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
-            { id: 48, category: "cake", name: "Red Velvet Cake (ខេករ៉េដវេលវ៉េត)", price: 3.70, image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80" },
-            { id: 49, category: "cake", name: "Matcha Cake Slice (ខេកតែបៃតង)", price: 3.60, image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
-            { id: 50, category: "cake", name: "Chocolate Donut (ដូណាត់សូកូឡា)", price: 1.50, image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
-            { id: 51, category: "cake", name: "Glazed Donut (ដូណាត់ស្ករ)", price: 1.30, image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
-            { id: 52, category: "cake", name: "Blueberry Muffin (នំម៉ាហ្វីនប្លូបឺរី)", price: 2.00, image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" },
-            { id: 53, category: "cake", name: "Chocolate Chip Cookie (ខូគីសូកូឡា)", price: 1.50, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" },
-            { id: 54, category: "cake", name: "Brownie Square (ប្រោននីសូកូឡា)", price: 2.20, image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" },
-            { id: 55, category: "cake", name: "Egg Tart (នំតាតពងមាន់)", price: 1.50, image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" }
-        ];
+          <div class="qr-img-wrapper">
+            <!-- ប្តូរ src ទៅជារូបភាព ABA KHQR ផ្ទាល់ខ្លួនរបស់អ្នកបាន -->
+            <img id="aba-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=165x165&data=NarongBakeryPayment" alt="ABA KHQR Code">
+            <div id="qr-expired-overlay" class="qr-overlay">
+              <span style="color:var(--danger); font-weight:700;">QR ផុតកំណត់ហើយ!</span>
+              <button type="button" class="btn-refresh-qr" onclick="startQRTimer()">
+                <i class="fa-solid fa-rotate-right"></i> បង្កើត QR ថ្មី
+              </button>
+            </div>
+          </div>
 
-        const EXCHANGE_RATE = 4100;
-        const QR_DURATION_SECONDS = 180; // 3 នាទី (180 វិនាទី)
-        let qrTimerInterval = null;
-        let cart = [];
-        let currentTotalUSD = 0;
-        let selectedProduct = null;
-        let selectedQty = 1;
+          <p style="color: var(--danger); font-size: 1rem;">
+            ចំនួនត្រូវបង់: <strong id="modal-total">$0.00</strong> (<span id="modal-total-khr">0 ៛</span>)
+          </p>
+        </div>
 
-        function renderProducts(category = "all") {
-            const productList = document.getElementById("product-list");
-            productList.innerHTML = "";
-            const filtered = category === "all" ? products : products.filter(p => p.category === category);
+        <button type="submit" id="btn-submit-order" class="btn-confirm">
+          បញ្ជាក់ការបញ្ជាទិញ & គិតលុយ
+        </button>
+      </form>
+    </div>
+  </div>
 
-            filtered.forEach(product => {
-                const discountPrice = (product.price * 0.7).toFixed(2);
-                const card = document.createElement("div");
-                card.className = "product-card";
-                card.onclick = () => openProductModal(product.id);
-                card.innerHTML = `
-                    <img src="${product.image}" alt="${product.name}" class="product-img">
-                    <div class="product-info">
-                        <h3>${product.name}</h3>
-                        <div class="price-box">
-                            <span class="old-price">$${product.price.toFixed(2)}</span>
-                            <span class="new-price">$${discountPrice}</span>
-                        </div>
-                        <button class="btn-add" type="button">
-                            <i class="fa-solid fa-sliders"></i> រើស Topping & កម្មង់
-                        </button>
-                    </div>
-                `;
-                productList.appendChild(card);
-            });
+  <!-- ==================== ផ្ទាំងវិក្កយបត្រ (RECEIPT MODAL) ==================== -->
+  <div id="receipt-modal" class="modal">
+    <div class="modal-content receipt-box">
+      <i class="fa-solid fa-circle-check success-icon"></i>
+      <h2 style="color: var(--forest-green);">បញ្ជាទិញជោគជ័យ!</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">សូមអរគុណដែលបានគាំទ្រ Narong Bakery & Café</p>
+      <div id="receipt-details" class="receipt-details"></div>
+      <button class="btn-confirm" onclick="closeReceiptModal()">បិទ & ត្រឡប់ទៅទំព័រដើម</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">បានបន្ថែមចូលកន្ត្រក!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <h3 style="font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem;">Narong Bakery & Café</h3>
+    <p style="font-size: 0.92rem; opacity: 0.88; margin-top: 6px;">រាជធានីភ្នំពេញ, កម្ពុជា | 012 345 678 / 098 765 432</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    </div>
+    <p class="copyright">&copy; 2026 Narong Bakery & Café. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <div class="mobile-nav">
+    <button class="active" data-page="home" onclick="switchPage('home')">
+      <i class="fa-solid fa-house"></i><span>ទំព័រដើម</span>
+    </button>
+    <button data-page="menu" onclick="switchPage('menu')">
+      <i class="fa-solid fa-mug-hot"></i><span>ផលិតផល</span>
+    </button>
+    <button data-page="about" onclick="switchPage('about')">
+      <i class="fa-solid fa-store"></i><span>អំពីយើង</span>
+    </button>
+    <button data-page="contact" onclick="switchPage('contact')">
+      <i class="fa-solid fa-phone"></i><span>ទំនាក់ទំនង</span>
+    </button>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80";
+
+    const CATEGORY_META = {
+      coffee: { title: "កាហ្វេពិសេស (Coffee)", icon: "fa-mug-hot", tag: "កាហ្វេ" },
+      tea:    { title: "តែ & ភេសជ្ជៈស្រស់ (Tea & Drinks)", icon: "fa-glass-water", tag: "ភេសជ្ជៈ" },
+      bread:  { title: "នំប៉័ងដុតថ្មីៗ (Bakery & Bread)", icon: "fa-bread-slice", tag: "នំប៉័ង" },
+      cake:   { title: "នំខេក & បង្អែម (Cakes & Pastries)", icon: "fa-cake-candles", tag: "នំខេក" }
+    };
+
+    const products = [
+      // --- ១. ប្រភេទកាហ្វេ (Coffee) ---
+      { id: 1,  featured: true,  category: "coffee", nameKm: "កាហ្វេឡាតេទឹកកក", nameEn: "Iced Latte", price: 3.00, image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" },
+      { id: 2,  featured: false, category: "coffee", nameKm: "កាហ្វេឡាតេក្តៅ", nameEn: "Hot Latte", price: 2.80, image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" },
+      { id: 3,  featured: false, category: "coffee", nameKm: "កាពូឈីណូក្តៅ", nameEn: "Hot Cappuccino", price: 2.80, image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" },
+      { id: 4,  featured: false, category: "coffee", nameKm: "កាពូឈីណូទឹកកក", nameEn: "Iced Cappuccino", price: 3.00, image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
+      { id: 5,  featured: false, category: "coffee", nameKm: "អាមេរិកាណូទឹកកក", nameEn: "Iced Americano", price: 2.50, image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" },
+      { id: 6,  featured: false, category: "coffee", nameKm: "អាមេរិកាណូក្តៅ", nameEn: "Hot Americano", price: 2.20, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" },
+      { id: 7,  featured: false, category: "coffee", nameKm: "ម៉ូកាទឹកកក", nameEn: "Iced Mocha", price: 3.20, image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80" },
+      { id: 8,  featured: false, category: "coffee", nameKm: "ម៉ូកាក្តៅ", nameEn: "Hot Mocha", price: 3.00, image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" },
+      { id: 9,  featured: true,  category: "coffee", nameKm: "ការ៉ាម៉ែល ម៉ាគីយ៉ាតូ", nameEn: "Caramel Macchiato", price: 3.50, image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" },
+      { id: 10, featured: false, category: "coffee", nameKm: "វ៉ានីឡា ឡាតេ", nameEn: "Vanilla Latte", price: 3.20, image: "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=600&q=80" },
+      { id: 11, featured: false, category: "coffee", nameKm: "ហេស៊ែលណាត់ ឡាតេ", nameEn: "Hazelnut Latte", price: 3.30, image: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" },
+      { id: 12, featured: false, category: "coffee", nameKm: "អេសស្ព្រេសសូ", nameEn: "Espresso Single", price: 2.00, image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: 13, featured: false, category: "coffee", nameKm: "ដាប់ប៊ល អេសស្ព្រេសសូ", nameEn: "Double Espresso", price: 2.50, image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" },
+      { id: 14, featured: false, category: "coffee", nameKm: "ហ្វ្លែតវ៉ាយ", nameEn: "Flat White", price: 2.90, image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80" },
+      { id: 15, featured: false, category: "coffee", nameKm: "កាហ្វេទឹកដោះគោទឹកកក", nameEn: "Khmer Iced Coffee", price: 2.20, image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" },
+      { id: 16, featured: false, category: "coffee", nameKm: "កាហ្វេត្រាំត្រជាក់", nameEn: "Cold Brew Coffee", price: 3.20, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+
+      // --- ២. ប្រភេទតែ & ភេសជ្ជៈផ្សេងៗ (Tea & Non-Coffee) ---
+      { id: 17, featured: true,  category: "tea", nameKm: "តែបៃតងម៉ាត់ឆាទឹកកក", nameEn: "Iced Matcha Latte", price: 3.20, image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+      { id: 18, featured: false, category: "tea", nameKm: "តែបៃតងម៉ាត់ឆាក្តៅ", nameEn: "Hot Matcha Latte", price: 3.00, image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80" },
+      { id: 19, featured: false, category: "tea", nameKm: "សូកូឡាទឹកកក", nameEn: "Iced Chocolate", price: 2.90, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" },
+      { id: 20, featured: false, category: "tea", nameKm: "សូកូឡាក្តៅ", nameEn: "Hot Chocolate", price: 2.80, image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
+      { id: 21, featured: false, category: "tea", nameKm: "តែក្រហមទឹកដោះគោ", nameEn: "Thai Milk Tea", price: 2.50, image: "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80" },
+      { id: 22, featured: false, category: "tea", nameKm: "តែក្រូចឆ្មាទឹកកក", nameEn: "Lemon Iced Tea", price: 2.20, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: 23, featured: false, category: "tea", nameKm: "តែផ្លែប៉េស", nameEn: "Peach Iced Tea", price: 2.60, image: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=600&q=80" },
+      { id: 24, featured: true,  category: "tea", nameKm: "ផាសិនក្រែមឈីស", nameEn: "Passion Cream Cheese", price: 3.30, image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
+      { id: 25, featured: false, category: "tea", nameKm: "ស្ដ្របឺរីក្រឡុក", nameEn: "Strawberry Smoothie", price: 3.50, image: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80" },
+      { id: 26, featured: false, category: "tea", nameKm: "ស្វាយក្រឡុក", nameEn: "Mango Smoothie", price: 3.20, image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" },
+      { id: 27, featured: false, category: "tea", nameKm: "ប្លូបឺរីសូដា", nameEn: "Blueberry Soda", price: 2.80, image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" },
+      { id: 28, featured: false, category: "tea", nameKm: "ទឹកក្រូចស្រស់", nameEn: "Fresh Orange Juice", price: 2.80, image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80" },
+
+      // --- ៣. នំប៉័ងដុតថ្មីៗ (Bakery & Bread) ---
+      { id: 29, featured: true,  category: "bread", nameKm: "នំខ្វាសង់ប៊ឺរ", nameEn: "Butter Croissant", price: 2.50, image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: 30, featured: false, category: "bread", nameKm: "នំខ្វាសង់សូកូឡា", nameEn: "Chocolate Croissant", price: 2.80, image: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=600&q=80" },
+      { id: 31, featured: false, category: "bread", nameKm: "នំខ្វាសង់អាល់ម៉ុន", nameEn: "Almond Croissant", price: 3.20, image: "https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=600&q=80" },
+      { id: 32, featured: false, category: "bread", nameKm: "នំប៉័ងបាហ្គេតបារាំង", nameEn: "French Baguette", price: 2.00, image: "https://images.unsplash.com/photo-1597079910443-60c43fc4f729?auto=format&fit=crop&w=600&q=80" },
+      { id: 33, featured: false, category: "bread", nameKm: "នំប៉័ងខ្ទឹមស", nameEn: "Garlic Bread", price: 2.20, image: "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=600&q=80" },
+      { id: 34, featured: false, category: "bread", nameKm: "នំប៉័ងសៅដូ", nameEn: "Sourdough Bread", price: 4.50, image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=600&q=80" },
+      { id: 35, featured: false, category: "bread", nameKm: "នំប៉័ងស្រូវសាលី", nameEn: "Whole Wheat Loaf", price: 3.80, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+      { id: 36, featured: false, category: "bread", nameKm: "នំប៉័ងទឹកដោះគោទន់", nameEn: "Soft Milk Bread", price: 3.00, image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" },
+      { id: 37, featured: true,  category: "bread", nameKm: "នំរមូរក្លិនឈុន", nameEn: "Cinnamon Roll", price: 2.60, image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
+      { id: 38, featured: false, category: "bread", nameKm: "នំដេនីសឈីស", nameEn: "Cheese Danish", price: 2.70, image: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=600&q=80" },
+      { id: 39, featured: false, category: "bread", nameKm: "សាំងវិចសាច់ហែមឈីស", nameEn: "Ham & Cheese Sandwich", price: 3.50, image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" },
+      { id: 40, featured: false, category: "bread", nameKm: "សាំងវិចត្រីធូណា", nameEn: "Tuna Sandwich", price: 3.50, image: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=600&q=80" },
+      { id: 41, featured: false, category: "bread", nameKm: "នំប៉័ងសាច់ក្រក", nameEn: "Sausage Roll", price: 2.30, image: "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80" },
+      { id: 42, featured: false, category: "bread", nameKm: "នំប៉័ងសាច់ផាត់", nameEn: "Pork Floss Bun", price: 2.20, image: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80" },
+      { id: 43, featured: false, category: "bread", nameKm: "នំប៉័ងទំពាំងបាយជូរ", nameEn: "Raisin Bread", price: 2.80, image: "https://images.unsplash.com/photo-1568254183919-78a4f43a2877?auto=format&fit=crop&w=600&q=80" },
+
+      // --- ៤. នំខេក & បង្អែម (Cakes & Pastries) ---
+      { id: 44, featured: true,  category: "cake", nameKm: "ខេកឈីសប្លូបឺរី", nameEn: "Blueberry Cheesecake", price: 3.80, image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80" },
+      { id: 45, featured: false, category: "cake", nameKm: "ខេកស្ត្របឺរី", nameEn: "Strawberry Shortcake", price: 3.60, image: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" },
+      { id: 46, featured: false, category: "cake", nameKm: "ខេកសូកូឡា", nameEn: "Chocolate Fudge Cake", price: 3.50, image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: 47, featured: true,  category: "cake", nameKm: "ខេកធីរ៉ាមីស៊ូ", nameEn: "Tiramisu Cake", price: 4.00, image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
+      { id: 48, featured: false, category: "cake", nameKm: "ខេករ៉េដវេលវ៉េត", nameEn: "Red Velvet Cake", price: 3.70, image: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80" },
+      { id: 49, featured: false, category: "cake", nameKm: "ខេកតែបៃតង", nameEn: "Matcha Cake Slice", price: 3.60, image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" },
+      { id: 50, featured: false, category: "cake", nameKm: "ដូណាត់សូកូឡា", nameEn: "Chocolate Donut", price: 1.50, image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
+      { id: 51, featured: false, category: "cake", nameKm: "ដូណាត់ស្ករ", nameEn: "Glazed Donut", price: 1.30, image: "https://images.unsplash.com/photo-1527515545081-5db817172677?auto=format&fit=crop&w=600&q=80" },
+      { id: 52, featured: false, category: "cake", nameKm: "នំម៉ាហ្វីនប្លូបឺរី", nameEn: "Blueberry Muffin", price: 2.00, image: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" },
+      { id: 53, featured: false, category: "cake", nameKm: "ខូគីសូកូឡា", nameEn: "Chocolate Chip Cookie", price: 1.50, image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" },
+      { id: 54, featured: false, category: "cake", nameKm: "ប្រោននីសូកូឡា", nameEn: "Brownie Square", price: 2.20, image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" },
+      { id: 55, featured: false, category: "cake", nameKm: "នំតាតពងមាន់", nameEn: "Egg Tart", price: 1.50, image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    const EXCHANGE_RATE = 4100;
+    const QR_DURATION_SECONDS = 180;
+    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyMq6oTkG7Moms1ln1B0bjNqtajU44-y2t7zgqPAh22famBU5hX0ozCGFZln_1o68PH0g/exec";
+
+    let activeCategory = "all";
+    let searchKeyword = "";
+    let qrTimerInterval = null;
+    let isQRExpired = false;
+    let cart = [];
+    let currentTotalUSD = 0;
+    let selectedProduct = null;
+    let selectedQty = 1;
+    let toastTimeout = null;
+
+    /* ==================== PAGE SWITCHER ==================== */
+    function switchPage(pageName) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(`page-${pageName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll("[data-page]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==================== HELPERS ==================== */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").innerText = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function createProductCardHTML(product) {
+      const discountPrice = (product.price * 0.7).toFixed(2);
+      const catTag = CATEGORY_META[product.category].tag;
+      return `
+        <div class="product-card" onclick="openProductModal(${product.id})">
+          <div class="product-img-wrap">
+            <img src="${product.image}" alt="${product.nameKm}" class="product-img" loading="lazy"
+                 onerror="this.onerror=null; this.src='${FALLBACK_IMG}';">
+            <span class="discount-badge">-30%</span>
+            <span class="cat-tag">${catTag}</span>
+          </div>
+          <div class="product-info">
+            <div>
+              <h3 class="product-title-km">${product.nameKm}</h3>
+              <p class="product-title-en">${product.nameEn}</p>
+            </div>
+            <div class="product-bottom">
+              <div class="price-box">
+                <span class="old-price">$${product.price.toFixed(2)}</span>
+                <span class="new-price">$${discountPrice}</span>
+              </div>
+              <button class="btn-add" type="button">
+                <i class="fa-solid fa-plus"></i> កម្មង់
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== RENDER HOME & MENU ==================== */
+    function renderFeatured() {
+      const list = document.getElementById("featured-list");
+      const featured = products.filter(p => p.featured);
+      list.innerHTML = featured.map(createProductCardHTML).join("");
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("product-container");
+      const query = searchKeyword.trim().toLowerCase();
+
+      const matches = products.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchText = !query || p.nameKm.toLowerCase().includes(query) || p.nameEn.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding: 60px 20px; color: var(--text-muted);">
+            <i class="fa-solid fa-mug-saucer" style="font-size: 3rem; opacity: 0.4; margin-bottom: 12px;"></i>
+            <p>រកមិនឃើញផលិតផលដែលអ្នកស្វែងរកឡើយ។</p>
+          </div>
+        `;
+        return;
+      }
+
+      // បែងចែកជាក្រុមៗយ៉ាងមានរបៀប ពេលជ្រើសរើស "ទាំងអស់"
+      if (activeCategory === "all" && !query) {
+        const categories = ["coffee", "tea", "bread", "cake"];
+        container.innerHTML = categories.map(cat => {
+          const items = matches.filter(p => p.category === cat);
+          const meta = CATEGORY_META[cat];
+          return `
+            <div class="category-group">
+              <div class="category-group-title">
+                <h3><i class="fa-solid ${meta.icon}"></i> ${meta.title}</h3>
+                <span>${items.length} មុខ</span>
+              </div>
+              <div class="product-grid">
+                ${items.map(createProductCardHTML).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        container.innerHTML = `<div class="product-grid">${matches.map(createProductCardHTML).join("")}</div>`;
+      }
+    }
+
+    function filterCategory(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function handleSearch() {
+      searchKeyword = document.getElementById("menu-search").value;
+      renderMenu();
+    }
+
+    /* ==================== PRODUCT CUSTOMIZE MODAL ==================== */
+    function openProductModal(id) {
+      selectedProduct = products.find(p => p.id === id);
+      selectedQty = 1;
+
+      // Reset ជម្រើសទាំងអស់ត្រឡប់ទៅលំនាំដើម
+      document.getElementById("cust-qty").innerText = selectedQty;
+      document.getElementById("cust-note").value = "";
+      document.querySelectorAll('input[name="topping"]').forEach(cb => cb.checked = false);
+      const defSugar = document.querySelector('input[name="sugar"][value="ស្ករ 70%"]');
+      const defIce = document.querySelector('input[name="ice"][value="ទឹកកកធម្មតា"]');
+      const defPrep = document.querySelector('input[name="prep"][value="កម្តៅឱ្យក្តៅ"]');
+      if (defSugar) defSugar.checked = true;
+      if (defIce) defIce.checked = true;
+      if (defPrep) defPrep.checked = true;
+
+      document.getElementById("cust-prod-img").src = selectedProduct.image;
+      document.getElementById("cust-prod-name").innerText = selectedProduct.nameKm;
+      document.getElementById("cust-prod-en").innerText = selectedProduct.nameEn;
+      document.getElementById("cust-old-price").innerText = `$${selectedProduct.price.toFixed(2)}`;
+      document.getElementById("cust-base-price").innerText = `$${(selectedProduct.price * 0.7).toFixed(2)}`;
+
+      const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
+      document.getElementById("drink-options").style.display = isDrink ? "block" : "none";
+      document.getElementById("bakery-options").style.display = isDrink ? "none" : "block";
+
+      updateCustomizeTotal();
+      document.getElementById("product-modal").classList.add("active");
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.remove("active");
+    }
+
+    function changeQty(delta) {
+      selectedQty = Math.max(1, selectedQty + delta);
+      document.getElementById("cust-qty").innerText = selectedQty;
+      updateCustomizeTotal();
+    }
+
+    function getSelectedToppings() {
+      const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
+      const container = isDrink ? "#drink-options" : "#bakery-options";
+      const checked = document.querySelectorAll(`${container} input[name="topping"]:checked`);
+      let list = [];
+      let extra = 0;
+      checked.forEach(cb => {
+        list.push(cb.value);
+        extra += parseFloat(cb.dataset.price);
+      });
+      return { list, extra };
+    }
+
+    function updateCustomizeTotal() {
+      if (!selectedProduct) return;
+      const baseDiscount = selectedProduct.price * 0.7;
+      const { extra } = getSelectedToppings();
+      const total = (baseDiscount + extra) * selectedQty;
+      document.getElementById("cust-final-price").innerText = `$${total.toFixed(2)}`;
+    }
+
+    function confirmAddToCart() {
+      const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
+      let options = [];
+
+      if (isDrink) {
+        options.push(document.querySelector('input[name="sugar"]:checked').value);
+        options.push(document.querySelector('input[name="ice"]:checked').value);
+      } else {
+        options.push(document.querySelector('input[name="prep"]:checked').value);
+      }
+
+      const { list, extra } = getSelectedToppings();
+      if (list.length > 0) options.push("បន្ថែម: " + list.join(", "));
+
+      const note = document.getElementById("cust-note").value.trim();
+      if (note) options.push("ចំណាំ: " + note);
+
+      const unitPrice = (selectedProduct.price * 0.7) + extra;
+
+      cart.push({
+        name: `${selectedProduct.nameEn} (${selectedProduct.nameKm})`,
+        qty: selectedQty,
+        unitPrice: unitPrice,
+        details: options.join(" | ")
+      });
+
+      updateCart();
+      closeProductModal();
+      showToast(`បានបន្ថែម "${selectedProduct.nameKm}" ចូលកន្ត្រក!`);
+    }
+
+    /* ==================== CART SIDEBAR ==================== */
+    function toggleCart() {
+      document.getElementById("cart-sidebar").classList.toggle("active");
+      document.getElementById("cart-backdrop").classList.toggle("active");
+    }
+
+    function updateCartItemQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const cartCount = document.getElementById("cart-count");
+      const cartTotal = document.getElementById("cart-total");
+      const cartTotalKhr = document.getElementById("cart-total-khr");
+
+      let totalQty = 0;
+      currentTotalUSD = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <p>កន្ត្រកទំនិញរបស់អ្នកនៅទទេ!</p>
+          </div>
+        `;
+      } else {
+        cartItems.innerHTML = cart.map((item, index) => {
+          totalQty += item.qty;
+          const itemTotal = item.unitPrice * item.qty;
+          currentTotalUSD += itemTotal;
+          return `
+            <div class="cart-item">
+              <div class="cart-item-top">
+                <strong style="color: var(--forest-green); font-size: 0.94rem;">${escapeHTML(item.name)}</strong>
+                <button class="btn-remove" onclick="removeFromCart(${index})" title="លុបចេញ">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+              <div class="cart-item-meta">${escapeHTML(item.details)}</div>
+              <div class="cart-item-bottom">
+                <div class="mini-qty">
+                  <button onclick="updateCartItemQty(${index}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button onclick="updateCartItemQty(${index}, 1)">+</button>
+                </div>
+                <strong style="color: var(--danger);">$${itemTotal.toFixed(2)}</strong>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      cartCount.innerText = totalQty;
+      const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
+      cartTotal.innerText = `$${currentTotalUSD.toFixed(2)}`;
+      cartTotalKhr.innerText = `${totalKHR.toLocaleString()} ៛`;
+    }
+
+    /* ==================== QR TIMER & CHECKOUT ==================== */
+    function startQRTimer() {
+      clearInterval(qrTimerInterval);
+      isQRExpired = false;
+      let timeLeft = QR_DURATION_SECONDS;
+
+      const timerText = document.getElementById("qr-timer");
+      const timerBox = document.getElementById("qr-timer-box");
+      const overlay = document.getElementById("qr-expired-overlay");
+
+      timerBox.classList.remove("expired");
+      overlay.classList.remove("active");
+
+      function updateDisplay() {
+        const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+        const seconds = String(timeLeft % 60).padStart(2, "0");
+        timerText.innerText = `${minutes}:${seconds}`;
+      }
+
+      updateDisplay();
+
+      qrTimerInterval = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(qrTimerInterval);
+          isQRExpired = true;
+          timerText.innerText = "00:00";
+          timerBox.classList.add("expired");
+          overlay.classList.add("active");
         }
+      }, 1000);
+    }
 
-        function filterCategory(category, btn) {
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            renderProducts(category);
-        }
+    function stopQRTimer() {
+      clearInterval(qrTimerInterval);
+    }
 
-        function openProductModal(id) {
-            selectedProduct = products.find(p => p.id === id);
-            selectedQty = 1;
-            document.getElementById("cust-qty").innerText = selectedQty;
-            document.getElementById("cust-note").value = "";
-            document.querySelectorAll('input[name="topping"]').forEach(cb => cb.checked = false);
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        alert("សូមជ្រើសរើសផលិតផលយ៉ាងតិច ១ មុខជាមុនសិន!");
+        return;
+      }
+      const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
+      document.getElementById("modal-total").innerText = `$${currentTotalUSD.toFixed(2)}`;
+      document.getElementById("modal-total-khr").innerText = `${totalKHR.toLocaleString()} ៛`;
 
-            document.getElementById("cust-prod-img").src = selectedProduct.image;
-            document.getElementById("cust-prod-name").innerText = selectedProduct.name;
-            document.getElementById("cust-old-price").innerText = `$${selectedProduct.price.toFixed(2)}`;
-            const discountPrice = selectedProduct.price * 0.7;
-            document.getElementById("cust-base-price").innerText = `$${discountPrice.toFixed(2)}`;
+      toggleCart();
+      document.getElementById("checkout-modal").classList.add("active");
+      const isKHQR = document.querySelector('input[name="payment"]:checked').value === "KHQR";
+      if (isKHQR) startQRTimer();
+    }
 
-            const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
-            document.getElementById("drink-options").style.display = isDrink ? "block" : "none";
-            document.getElementById("bakery-options").style.display = isDrink ? "none" : "block";
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.remove("active");
+      stopQRTimer();
+    }
 
-            updateCustomizeTotal();
-            document.getElementById("product-modal").classList.add("active");
-        }
+    function toggleQR(show) {
+      document.getElementById("qr-box").style.display = show ? "block" : "none";
+      if (show) startQRTimer();
+      else {
+        stopQRTimer();
+        isQRExpired = false;
+      }
+    }
 
-        function closeProductModal() {
-            document.getElementById("product-modal").classList.remove("active");
-        }
+    async function confirmOrder(event) {
+      event.preventDefault();
 
-        function changeQty(delta) {
-            selectedQty = Math.max(1, selectedQty + delta);
-            document.getElementById("cust-qty").innerText = selectedQty;
-            updateCustomizeTotal();
-        }
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      if (paymentMethod === "KHQR" && isQRExpired) {
+        alert("លេខកូដ QR បានផុតកំណត់ហើយ! សូមចុច «បង្កើត QR ថ្មី» ជាមុនសិន។");
+        return;
+      }
 
-        function getSelectedToppings() {
-            const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
-            const container = isDrink ? "#drink-options" : "#bakery-options";
-            const checked = document.querySelectorAll(`${container} input[name="topping"]:checked`);
-            let list = [];
-            let extra = 0;
-            checked.forEach(cb => {
-                list.push(cb.value);
-                extra += parseFloat(cb.dataset.price);
-            });
-            return { list, extra };
-        }
+      const submitBtn = document.getElementById("btn-submit-order");
+      submitBtn.disabled = true;
+      submitBtn.innerText = "កំពុងបញ្ជូនការបញ្ជាទិញ...";
+      stopQRTimer();
 
-        function updateCustomizeTotal() {
-            if (!selectedProduct) return;
-            const baseDiscount = selectedProduct.price * 0.7;
-            const { extra } = getSelectedToppings();
-            const total = (baseDiscount + extra) * selectedQty;
-            document.getElementById("cust-final-price").innerText = `$${total.toFixed(2)}`;
-        }
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const payText = paymentMethod === "KHQR" ? "ស្កេន KHQR / ABA" : "បង់លុយពេលទទួលទំនិញ (COD)";
+      const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
+      const orderId = "NB-" + Math.floor(1000 + Math.random() * 9000);
 
-        function confirmAddToCart() {
-            const isDrink = selectedProduct.category === "coffee" || selectedProduct.category === "tea";
-            let options = [];
+      let itemsListHTML = "";
+      let itemsListText = "";
+      cart.forEach(item => {
+        const sub = (item.unitPrice * item.qty).toFixed(2);
+        itemsListHTML += `<div style="margin-bottom:6px;">• <strong>${item.qty}x ${escapeHTML(item.name)}</strong> — $${sub}<br><small style="color:#6B7280;">${escapeHTML(item.details)}</small></div>`;
+        itemsListText += `• ${item.qty}x ${escapeHTML(item.name)} ($${sub})\n └ ${escapeHTML(item.details)}\n`;
+      });
 
-            if (isDrink) {
-                options.push(document.querySelector('input[name="sugar"]:checked').value);
-                options.push(document.querySelector('input[name="ice"]:checked').value);
-            } else {
-                options.push(document.querySelector('input[name="prep"]:checked').value);
-            }
-
-            const { list, extra } = getSelectedToppings();
-            if (list.length > 0) options.push("បន្ថែម: " + list.join(", "));
-
-            const note = document.getElementById("cust-note").value.trim();
-            if (note) options.push("ចំណាំ: " + note);
-
-            const unitPrice = (selectedProduct.price * 0.7) + extra;
-
-            cart.push({
-                name: selectedProduct.name,
-                qty: selectedQty,
-                unitPrice: unitPrice,
-                details: options.join(" | ")
-            });
-
-            updateCart();
-            closeProductModal();
-        }
-
-        function toggleCart() {
-            document.getElementById("cart-sidebar").classList.toggle("active");
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCart();
-        }
-
-        function updateCart() {
-            const cartItems = document.getElementById("cart-items");
-            const cartCount = document.getElementById("cart-count");
-            const cartTotal = document.getElementById("cart-total");
-            const cartTotalKhr = document.getElementById("cart-total-khr");
-
-            let totalQty = 0;
-            currentTotalUSD = 0;
-            cartItems.innerHTML = "";
-
-            cart.forEach((item, index) => {
-                totalQty += item.qty;
-                const itemTotal = item.unitPrice * item.qty;
-                currentTotalUSD += itemTotal;
-                cartItems.innerHTML += `
-                    <div class="cart-item">
-                        <div>
-                            <strong>${item.qty}x ${item.name}</strong>
-                            <div class="cart-item-meta">${item.details}</div>
-                            <strong style="color:#E63946;">$${itemTotal.toFixed(2)}</strong>
-                        </div>
-                        <button class="btn-remove" onclick="removeFromCart(${index})">លុប</button>
-                    </div>
-                `;
-            });
-
-            cartCount.innerText = totalQty;
-            const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
-            cartTotal.innerText = `$${currentTotalUSD.toFixed(2)}`;
-            cartTotalKhr.innerText = `${totalKHR.toLocaleString()} ៛`;
-        }
-
-        /* ម៉ោងរាប់ថយក្រោយ ABA KHQR */
-        function startQRTimer() {
-            clearInterval(qrTimerInterval);
-            let timeLeft = QR_DURATION_SECONDS;
-
-            const timerText = document.getElementById("qr-timer");
-            const timerBox = document.getElementById("qr-timer-box");
-            const overlay = document.getElementById("qr-expired-overlay");
-
-            timerBox.classList.remove("expired");
-            overlay.classList.remove("active");
-
-            function updateDisplay() {
-                const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-                const seconds = String(timeLeft % 60).padStart(2, "0");
-                timerText.innerText = `${minutes}:${seconds}`;
-            }
-
-            updateDisplay();
-
-            qrTimerInterval = setInterval(() => {
-                timeLeft--;
-                updateDisplay();
-
-                if (timeLeft <= 0) {
-                    clearInterval(qrTimerInterval);
-                    timerText.innerText = "00:00";
-                    timerBox.classList.add("expired");
-                    overlay.classList.add("active");
-                }
-            }, 1000);
-        }
-
-        function stopQRTimer() {
-            clearInterval(qrTimerInterval);
-        }
-
-        function openCheckoutModal() {
-            if (cart.length === 0) {
-                alert("សូមជ្រើសរើសផលិតផលយ៉ាងតិច ១ មុខជាមុនសិន!");
-                return;
-            }
-            const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
-            document.getElementById("modal-total").innerText = `$${currentTotalUSD.toFixed(2)}`;
-            document.getElementById("modal-total-khr").innerText = `${totalKHR.toLocaleString()} ៛`;
-
-            toggleCart();
-            document.getElementById("checkout-modal").classList.add("active");
-            const isKHQR = document.querySelector('input[name="payment"]:checked').value === "KHQR";
-            if (isKHQR) startQRTimer();
-        }
-
-        function closeCheckoutModal() {
-            document.getElementById("checkout-modal").classList.remove("active");
-            stopQRTimer();
-        }
-
-        function toggleQR(show) {
-            document.getElementById("qr-box").style.display = show ? "block" : "none";
-            if (show) {
-                startQRTimer();
-            } else {
-                stopQRTimer();
-            }
-        }
-
-    
-            // ⚠️ ប្តូរ Bot Token និង Chat ID របស់អ្នកនៅត្រង់នេះ
-      const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyMq6oTkG7Moms1ln1B0bjNqtajU44-y2t7zgqPAh22famBU5hX0ozCGFZln_1o68PH0g/exec";
-
-        async function confirmOrder(event) {
-            event.preventDefault();
-            stopQRTimer();
-
-            const name = document.getElementById("cust-name").value;
-            const phone = document.getElementById("cust-phone").value;
-            const address = document.getElementById("cust-address").value;
-            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-            const payText = paymentMethod === "KHQR" ? "ស្កេន KHQR / ABA" : "បង់លុយពេលទទួលទំនិញ (COD)";
-            const totalKHR = Math.round((currentTotalUSD * EXCHANGE_RATE) / 100) * 100;
-            const orderId = "NB-" + Math.floor(1000 + Math.random() * 9000);
-
-            let itemsListHTML = "";
-            let itemsListText = "";
-            cart.forEach(item => {
-                const sub = (item.unitPrice * item.qty).toFixed(2);
-                itemsListHTML += `<div style="margin-bottom:6px;">• <strong>${item.qty}x ${item.name}</strong> - $${sub}<br><small style="color:#666;">${item.details}</small></div>`;
-                itemsListText += `• ${item.qty}x ${item.name} ($${sub})\n   └ ${item.details}\n`;
-            });
-
-            // ១. រៀបចំសារសម្រាប់ផ្ញើចូល Telegram
-            const telegramMessage = `
+      const telegramMessage = `
 🔔 <b>មានការកម្មង់ថ្មី! (Narong Bakery & Café)</b>
 ━━━━━━━━━━━━━━━━
 🧾 <b>លេខវិក្កយបត្រ:</b> ${orderId}
-👤 <b>អតិថិជន:</b> ${name}
-📞 <b>លេខទូរស័ព្ទ:</b> ${phone}
-📍 <b>ទីតាំង:</b> ${address}
+👤 <b>អតិថិជន:</b> ${escapeHTML(name)}
+📞 <b>លេខទូរស័ព្ទ:</b> ${escapeHTML(phone)}
+📍 <b>ទីតាំង:</b> ${escapeHTML(address)}
 💳 <b>ការទូទាត់:</b> ${payText}
 ━━━━━━━━━━━━━━━━
 🛒 <b>មុខទំនិញ:</b>
 ${itemsListText}━━━━━━━━━━━━━━━━
 💰 <b>សរុប (USD):</b> $${currentTotalUSD.toFixed(2)}
 🇰🇭 <b>សរុប (KHR):</b> ${totalKHR.toLocaleString()} ៛
-            `;
+`;
 
-            // ២. ផ្ញើទិន្នន័យទៅ Telegram Bot API
-            try {
-    await fetch(ORDER_API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: telegramMessage })
-    });
-   } catch (error) {
-      console.error("Error sending order:", error);
-   }
-        
-            // ៣. បង្ហាញវិក្កយបត្រលើអេក្រង់អតិថិជន
-            document.getElementById("receipt-details").innerHTML = `
-                <p><strong>លេខវិក្កយបត្រ:</strong> ${orderId}</p>
-                <p><strong>អតិថិជន:</strong> ${name} (${phone})</p>
-                <p><strong>ទីតាំង:</strong> ${address}</p>
-                <p><strong>ការទូទាត់:</strong> ${payText}</p>
-                <hr>
-                ${itemsListHTML}
-                <hr>
-                <p><strong>សរុប (USD):</strong> <span style="color:#E63946">$${currentTotalUSD.toFixed(2)}</span></p>
-                <p><strong>សរុប (KHR):</strong> ${totalKHR.toLocaleString()} ៛</p>
-            `;
+      try {
+        await fetch(ORDER_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: telegramMessage })
+        });
+      } catch (error) {
+        console.error("Error sending order:", error);
+      }
 
-            closeCheckoutModal();
-            document.getElementById("receipt-modal").classList.add("active");
+      document.getElementById("receipt-details").innerHTML = `
+        <p><strong>លេខវិក្កយបត្រ:</strong> ${orderId}</p>
+        <p><strong>អតិថិជន:</strong> ${escapeHTML(name)} (${escapeHTML(phone)})</p>
+        <p><strong>ទីតាំង:</strong> ${escapeHTML(address)}</p>
+        <p><strong>ការទូទាត់:</strong> ${payText}</p>
+        <hr>
+        ${itemsListHTML}
+        <hr>
+        <p><strong>សរុប (USD):</strong> <span style="color:var(--danger);">$${currentTotalUSD.toFixed(2)}</span></p>
+        <p><strong>សរុប (KHR):</strong> ${totalKHR.toLocaleString()} ៛</p>
+      `;
 
-            cart = [];
-            updateCart();
-            document.getElementById("checkout-form").reset();
-            toggleQR(true);
-            stopQRTimer();
-        }
-        function closeReceiptModal() {
-            document.getElementById("receipt-modal").classList.remove("active");
-        }
+      closeCheckoutModal();
+      document.getElementById("receipt-modal").classList.add("active");
 
-        renderProducts("all");
-    </script>
+      cart = [];
+      updateCart();
+      document.getElementById("checkout-form").reset();
+      toggleQR(true);
+      stopQRTimer();
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = "បញ្ជាក់ការបញ្ជាទិញ & គិតលុយ";
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receipt-modal").classList.remove("active");
+      switchPage("home");
+    }
+
+    // ចាប់ផ្ដើមដំណើរការដំបូង
+    renderFeatured();
+    renderMenu();
+    updateCart();
+  </script>
 </body>
 </html>
